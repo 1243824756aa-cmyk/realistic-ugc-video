@@ -1,0 +1,47 @@
+# realistic-ugc-video
+
+基于 **7 场景矩阵框架 + 5 步转化公式** 与 **去 AI 味写实规范** 的 9:16 竖屏手机随手拍纪实带货短视频 Skill（适配叠号 Muse 等视频生成流程）。
+
+## 核心特性
+
+- **7 套高转化带货场景模板（`T1`–`T7`）**：覆盖居家厨房实操测评、后备箱闺蜜对话长版、停车场极速痛点直给、后备箱精简复用、老板办公室辟谣、源头工厂仓库打包直发、直播间双人捧哏阶梯加赠。
+- **去 AI 味写实规范**：锁定素颜普通素人、老木桌/自然窗光烟火气实景、iPhone 手持原生直出、零花字贴片、零塑料 BGM、物理动作防穿帮清单。
+- **控速与自动化核序拼接质检**：50 秒严控 `165–185` 字防切尾，内置 [merge_and_qa.py](scripts/merge_and_qa.py) 支持分段抽帧核序（防乱序落盘）、FFmpeg 零重编码无损拼接，以及 5×5 视觉拼图 + MP3 听音双维质检。
+
+## 目录结构
+
+```text
+realistic-ugc-video/
+├── SKILL.md                          # 技能主入口与执行流
+├── references/
+│   ├── 7-scene-framework.md          # 7 场景矩阵框架与 5 步转化公式
+│   └── prompt-template.md            # 去 AI 味写实提示词母版与防穿帮清单
+└── scripts/
+    └── merge_and_qa.py               # 分段核序、无损拼接与 QA 抽帧抽音脚本
+```
+
+## 快速安装
+
+克隆到全局 Agent Skills 目录即可跨工作区直接使用：
+
+```bash
+# Windows (PowerShell)
+git clone https://github.com/1243824756aa-cmyk/realistic-ugc-video.git "$env:USERPROFILE\.agents\skills\realistic-ugc-video"
+
+# macOS / Linux
+git clone https://github.com/1243824756aa-cmyk/realistic-ugc-video.git ~/.agents/skills/realistic-ugc-video
+```
+
+### Python 依赖（用于参考图裁剪与分段无损拼接验收）
+
+```bash
+pip install opencv-python imageio-ffmpeg pillow
+```
+
+## 使用示例
+
+在任意工作区对话中直接调用：
+
+- `用 realistic-ugc-video 给 <产品目录> 出一条 50 秒写实带货视频`（默认 `T1` 居家实操测评版）
+- `用 realistic-ugc-video 的 T6 仓库直发模板，给 <产品目录> 出一条写实视频`
+- `用 realistic-ugc-video 按 T1 + T3 + T5 给 <产品目录> 出三条矩阵视频`
